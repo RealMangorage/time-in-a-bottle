@@ -3,11 +3,9 @@ package org.mangorage.tiab.fabric;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.component.TooltipDisplay;
 import org.mangorage.tiab.common.CommonConstants;
 import org.mangorage.tiab.common.TiabMod;
@@ -15,7 +13,7 @@ import org.mangorage.tiab.common.api.ICommonTimeInABottleAPI;
 import org.mangorage.tiab.common.api.ITiabConfig;
 import org.mangorage.tiab.common.api.ITiabRegistration;
 import org.mangorage.tiab.common.api.LoaderSide;
-import org.mangorage.tiab.common.client.renderer.TimeAcceleratorEntityRenderer;
+import org.mangorage.tiab.fabric.core.ClientRegistration;
 import org.mangorage.tiab.fabric.core.Registration;
 
 public final class FabricTiabMod extends TiabMod implements ModInitializer {
@@ -41,12 +39,13 @@ public final class FabricTiabMod extends TiabMod implements ModInitializer {
         this.config = FabricTiabConfig.get();
 
         FabricLoader.getInstance().getObjectShare().put(CommonConstants.MODID + ":api", this);
+
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
+            ClientRegistration.register();
     }
 
     @Override
     public void onInitialize() {
-        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-            EntityRenderers.register(Registration.ACCELERATOR_ENTITY, TimeAcceleratorEntityRenderer::new);
     }
 
     @Override

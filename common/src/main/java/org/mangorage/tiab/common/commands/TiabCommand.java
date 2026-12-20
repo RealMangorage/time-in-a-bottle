@@ -3,10 +3,13 @@ package org.mangorage.tiab.common.commands;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.commands.OpCommand;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.server.permissions.Permissions;
@@ -21,13 +24,13 @@ public final class TiabCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> COMMAND = Commands.literal("tiab")
             .then(
                     Commands.literal("time")
-                            .requires(commandSourceStack -> commandSourceStack.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                             .then(
                                     Commands.literal("add")
                                             .then(
                                                     Commands.argument("player", EntityArgument.player())
                                                             .then(
-                                                                    Commands.argument("seconds", IntegerArgumentType.integer())
+                                                                    Commands.argument("seconds", IntegerArgument.integer())
                                                                             .executes(stack -> {
                                                                                 return processTime(
                                                                                         stack.getSource(),
@@ -44,7 +47,7 @@ public final class TiabCommand {
                                             .then(
                                                     Commands.argument("player", EntityArgument.player())
                                                             .then(
-                                                                    Commands.argument("seconds", IntegerArgumentType.integer())
+                                                                    Commands.argument("seconds", IntegerArgument.integer())
                                                                             .executes(stack -> {
                                                                                 return processTime(
                                                                                         stack.getSource(),
@@ -97,9 +100,15 @@ public final class TiabCommand {
             }
         }
 
-        stack.sendSuccess(
-                () -> Component.literal("Time added to bottle!"), false
-        );
+        if (add) {
+            stack.sendSuccess(
+                    () -> Component.literal("Time added to bottle!"), false
+            );
+        } else {
+            stack.sendSuccess(
+                    () -> Component.literal("Time removed from bottle!"), false
+            );
+        }
 
         return 1;
     }

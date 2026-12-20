@@ -1,3 +1,3 @@
-# 8.0.1
+# 9.0.0
 
-Fixed race condition with registering entity renderer.
+Ported to 26.4.1
