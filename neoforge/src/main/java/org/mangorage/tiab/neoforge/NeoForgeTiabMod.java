@@ -9,6 +9,7 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -34,7 +35,9 @@ public final class NeoForgeTiabMod extends TiabMod {
         super(LoaderSide.NEOFORGE);
 
         Registration.register(bus);
+
         bus.addListener(this::onClient);
+
         NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(this::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(this::onTooltipEvent);
@@ -46,8 +49,8 @@ public final class NeoForgeTiabMod extends TiabMod {
         this.config = cfg.getKey();
     }
 
-    public void onClient(FMLClientSetupEvent event) {
-        EntityRenderers.register(Registration.ACCELERATOR_ENTITY.get(), TimeAcceleratorEntityRenderer::new);
+    public void onClient(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(Registration.ACCELERATOR_ENTITY.get(), TimeAcceleratorEntityRenderer::new);
     }
 
     public void onRegisterCommands(RegisterCommandsEvent event) {

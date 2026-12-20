@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.component.TooltipDisplay;
 import org.mangorage.tiab.common.CommonConstants;
 import org.mangorage.tiab.common.TiabMod;
@@ -45,7 +46,7 @@ public final class FabricTiabMod extends TiabMod implements ModInitializer {
     @Override
     public void onInitialize() {
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-            EntityRendererRegistry.register(Registration.ACCELERATOR_ENTITY, TimeAcceleratorEntityRenderer::new);
+            EntityRenderers.register(Registration.ACCELERATOR_ENTITY, TimeAcceleratorEntityRenderer::new);
     }
 
     @Override

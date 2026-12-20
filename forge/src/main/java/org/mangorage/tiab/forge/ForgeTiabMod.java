@@ -4,6 +4,7 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -37,7 +38,7 @@ public final class ForgeTiabMod extends TiabMod {
 
         Registration.register(modGroup);
 
-        FMLClientSetupEvent.getBus(modGroup).addListener(this::onClient);
+        EntityRenderersEvent.RegisterRenderers.BUS.addListener(this::onClient);
 
         TickEvent.PlayerTickEvent.Post.BUS.addListener(this::onPlayerTick);
         ItemTooltipEvent.BUS.addListener(this::onTooltipEvent);
@@ -52,8 +53,8 @@ public final class ForgeTiabMod extends TiabMod {
         this.config = cfg.getKey();
     }
 
-    public void onClient(FMLClientSetupEvent event) {
-        EntityRenderers.register(Registration.ACCELERATOR_ENTITY.get(), TimeAcceleratorEntityRenderer::new);
+    public void onClient(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(Registration.ACCELERATOR_ENTITY.get(), TimeAcceleratorEntityRenderer::new);
     }
 
     public void onRegisterCommands(RegisterCommandsEvent event) {
