@@ -1,14 +1,11 @@
 package org.mangorage.tiab.neoforge;
 
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
@@ -31,6 +28,18 @@ public final class NeoForgeTiabMod extends TiabMod {
     private final ITiabRegistration registration = new Registration.NeoForgeRegistration() {};
     private final ITiabConfig config;
 
+    // Simple fix to NF doing a breaking change in ~26.3
+    private ModConfig.Type getProperType() {
+
+        for (ModConfig.Type type : ModConfig.Type.values()) {
+            if (type.name().equals("SYNCED")) {
+                return type;
+            }
+        }
+
+        return ModConfig.Type.SERVER;
+    }
+
     public NeoForgeTiabMod(IEventBus bus) {
         super(LoaderSide.NEOFORGE);
 
@@ -45,7 +54,8 @@ public final class NeoForgeTiabMod extends TiabMod {
         Pair<NeoForgeTiabConfig, ModConfigSpec> cfg = new ModConfigSpec.Builder()
                 .configure(NeoForgeTiabConfig::new);
 
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.SERVER, cfg.getRight());
+        ModLoadingContext.get().getActiveContainer().registerConfig(getProperType(), cfg.getRight());
+
         this.config = cfg.getKey();
     }
 

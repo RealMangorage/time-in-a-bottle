@@ -1,3 +1,3 @@
-# 8.0.1
+# 8.0.2
 
-Fixed race condition with registering entity renderer.
+Fixed Invalid Config type for 26.3 NeoForge.
